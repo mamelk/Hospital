@@ -1,0 +1,6 @@
+{
+  "name": "Django Hospital Code Hub",
+  "description": "Une application web moderne et réactive construite entièrement en React et Tailwind CSS pour la gestion complète d'un centre hospitalier (patients, médecins, lits, admissions et traitements).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
