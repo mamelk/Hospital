@@ -46,19 +46,19 @@ export default function App() {
     getStoredOrInitial('hospit_utilisateurs', initialUtilisateurs)
   );
   const [patients, setPatients] = useState<Patient[]>(() => 
-    getStoredOrInitial('hospit_patients', initialPatients)
+    getStoredOrInitial('hospit_patients', [])
   );
   const [medecins, setMedecins] = useState<Medecin[]>(() => 
-    getStoredOrInitial('hospit_medecins', initialMedecins)
+    getStoredOrInitial('hospit_medecins', [])
   );
   const [chambres, setChambres] = useState<Chambre[]>(() => 
-    getStoredOrInitial('hospit_chambres', initialChambres)
+    getStoredOrInitial('hospit_chambres', [])
   );
   const [hospitalisations, setHospitalisations] = useState<Hospitalisation[]>(() => 
-    getStoredOrInitial('hospit_hospitalisations', initialHospitalisations)
+    getStoredOrInitial('hospit_hospitalisations', [])
   );
   const [traitements, setTraitements] = useState<Traitement[]>(() => 
-    getStoredOrInitial('hospit_traitements', initialTraitements)
+    getStoredOrInitial('hospit_traitements', [])
   );
 
   // Authentication & Session State
@@ -214,6 +214,19 @@ export default function App() {
     };
 
     setUtilisateurs(prev => [...prev, newUser]);
+    
+    // Clear clinical data to start with a fresh blank system upon registration
+    setPatients([]);
+    setMedecins([]);
+    setChambres([]);
+    setHospitalisations([]);
+    setTraitements([]);
+    localStorage.removeItem('hospit_patients');
+    localStorage.removeItem('hospit_medecins');
+    localStorage.removeItem('hospit_chambres');
+    localStorage.removeItem('hospit_hospitalisations');
+    localStorage.removeItem('hospit_traitements');
+
     setRegError('');
     setRegUsername('');
     setRegPassword('');
@@ -1223,6 +1236,33 @@ export default function App() {
                     Nouveau Patient
                   </button>
                 )}
+                {activeTab === 'medecins' && (
+                  <button 
+                    onClick={() => openModal('create')}
+                    className="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm hover:bg-blue-700 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Ajouter un Médecin
+                  </button>
+                )}
+                {activeTab === 'chambres' && (
+                  <button 
+                    onClick={() => openModal('create')}
+                    className="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm hover:bg-blue-700 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Ajouter une Chambre
+                  </button>
+                )}
+                {activeTab === 'utilisateurs' && (
+                  <button 
+                    onClick={() => openModal('create')}
+                    className="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm hover:bg-blue-700 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Ajouter un Utilisateur
+                  </button>
+                )}
               </div>
             </header>
 
@@ -1997,7 +2037,7 @@ export default function App() {
             <footer className="h-10 bg-white border-t border-slate-200 px-8 flex justify-between items-center text-[10px] text-slate-400 shrink-0 font-medium">
               <div>© 2026 HospitCare Services. Propulsé par React & Tailwind CSS.</div>
               <div className="flex gap-4">
-                <span>Démonstrateur technique de gestion d'occupation des lits</span>
+                <span>Système de gestion d'occupation des lits</span>
                 <span>•</span>
                 <span>Pagination : 10 lignes par table</span>
               </div>
